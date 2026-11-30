@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Orders - Sweet n Tasty Donuts</title>
+  <style>
+    body { font-family: sans-serif; margin: 16px; background: #fff8f2; }
+    table { border-collapse: collapse; width: 100%; background: #fff; }
+    th, td { border: 1px solid #ddd; padding: 8px; font-size: 14px; vertical-align: top; }
+    th { background: #f4d9c4; text-align: left; }
+    button { margin: 2px; padding: 6px 10px; cursor: pointer; }
+    .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .overflow { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>Orders</h1>
+  <div class="bar">
+    <input id="token" type="password" placeholder="Admin password" />
+    <select id="filter">
+      <option value="">All</option>
+      <option value="pending_verification" selected>Pending</option>
+      <option value="paid">Paid</option>
+      <option value="delivered">Delivered</option>
+      <option value="rejected">Rejected</option>
+      <option value="cancelled">Cancelled</option>
+    </select>
+    <button id="load">Load orders</button>
+  </div>
+  <p id="msg"></p>
+  <div class="overflow">
+    <table>
+      <thead>
+        <tr><th>Order</th><th>Date</th><th>Customer</th><th>Items</th><th>Total (UGX)</th><th>Transaction ID</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>
